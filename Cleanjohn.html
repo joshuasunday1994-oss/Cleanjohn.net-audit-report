@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master SEO Audit | Joshua Sunday</title>
+    <style>
+        :root {
+            --bg: #030712;
+            --card: #111827;
+            --accent: #38bdf8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text-main: #f9fafb;
+            --text-dim: #9ca3af;
+        }
+        body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text-main); margin: 0; padding: 15px; line-height: 1.5; }
+        .container { max-width: 900px; margin: 0 auto; }
+        
+        /* Header */
+        header { text-align: center; padding: 50px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        header h1 { font-size: 2.4rem; margin: 0; color: var(--accent); letter-spacing: -1px; text-transform: uppercase; }
+        header p { color: var(--text-dim); margin-top: 10px; font-weight: 500; }
+
+        /* Speedometer Section */
+        .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; margin: 40px 0; }
+        .gauge-card { background: var(--card); padding: 25px; border-radius: 20px; text-align: center; border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3); }
+        .circle-box { position: relative; width: 90px; height: 90px; margin: 0 auto 15px; }
+        .circle-box svg { transform: rotate(-90deg); width: 90px; height: 90px; }
+        .circle-box circle { fill: none; stroke-width: 8; stroke-linecap: round; }
+        .bg-circle { stroke: rgba(255,255,255,0.05); }
+        .fg-circle { transition: stroke-dashoffset 1s ease-in-out; }
+        .percentage { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 1.3rem; font-weight: 800; }
+        .gauge-label { font-size: 0.7rem; text-transform: uppercase; color: var(--text-dim); letter-spacing: 1.5px; margin-top: 5px; display: block;}
+
+        /* Phase Sections */
+        .phase-block { margin-bottom: 30px; background: var(--card); border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
+        .phase-header { background: rgba(255,255,255,0.02); padding: 20px 25px; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; }
+        .phase-header h2 { margin: 0; font-size: 1rem; color: var(--accent); font-weight: 700; }
+        .phase-content { padding: 25px; }
+
+        /* Step Items */
+        .step { margin-bottom: 25px; }
+        .step-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .step-title h3 { margin: 0; font-size: 0.95rem; color: #fff; font-weight: 600; }
+        .score-pill { font-size: 0.75rem; background: rgba(56, 189, 248, 0.1); color: var(--accent); padding: 4px 10px; border-radius: 6px; font-weight: 700; }
+
+        .log-box { background: #000; color: #34d399; font-family: 'Fira Code', monospace; font-size: 0.75rem; padding: 15px; border-radius: 12px; margin-top: 5px; border: 1px solid rgba(56, 189, 248, 0.1); line-height: 1.4; }
+        
+        /* Footer Signature */
+        footer { margin-top: 60px; padding: 50px; background: var(--card); border-radius: 25px; text-align: center; border: 2px solid var(--accent); }
+        .sig-name { font-size: 1.6rem; font-weight: 900; color: #fff; margin: 0; }
+        .sig-company { font-size: 1.1rem; color: var(--accent); font-weight: 600; margin: 5px 0 20px 0; }
+        .sig-email { color: var(--text-dim); text-decoration: none; font-size: 0.95rem; border: 1px solid rgba(255,255,255,0.1); padding: 8px 15px; border-radius: 30px; transition: 0.3s; }
+        .sig-email:hover { background: var(--accent); color: #000; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Executive SEO Audit</h1>
+        <p>Target: <strong>cleanjohn.net</strong></p>
+    </header>
+
+    <div class="score-grid">
+        <div class="gauge-card">
+            <div class="circle-box">
+                <svg><circle class="bg-circle" cx="45" cy="45" r="40"/><circle class="fg-circle" cx="45" cy="45" r="40" stroke="var(--danger)" stroke-dasharray="251" stroke-dashoffset="188"/></svg>
+                <div class="percentage">25%</div>
+            </div>
+            <span class="gauge-label">Speed/TTFB</span>
+        </div>
+        <div class="gauge-card">
+            <div class="circle-box">
+                <svg><circle class="bg-circle" cx="45" cy="45" r="40"/><circle class="fg-circle" cx="45" cy="45" r="40" stroke="var(--warning)" stroke-dasharray="251" stroke-dashoffset="125"/></svg>
+                <div class="percentage">50%</div>
+            </div>
+            <span class="gauge-label">On-Page SEO</span>
+        </div>
+        <div class="gauge-card">
+            <div class="circle-box">
+                <svg><circle class="bg-circle" cx="45" cy="45" r="40"/><circle class="fg-circle" cx="45" cy="45" r="40" stroke="var(--danger)" stroke-dasharray="251" stroke-dashoffset="213"/></svg>
+                <div class="percentage">15%</div>
+            </div>
+            <span class="gauge-label">Conversion</span>
+        </div>
+        <div class="gauge-card">
+            <div class="circle-box">
+                <svg><circle class="bg-circle" cx="45" cy="45" r="40"/><circle class="fg-circle" cx="45" cy="45" r="40" stroke="var(--success)" stroke-dasharray="251" stroke-dashoffset="40"/></svg>
+                <div class="percentage">84%</div>
+            </div>
+            <span class="gauge-label">Security</span>
+        </div>
+    </div>
+
+    <section class="phase-block">
+        <div class="phase-header"><h2>Phase 1: Server & Core Infrastructure</h2><span class="score-pill">18/100</span></div>
+        <div class="phase-content">
+            <div class="step">
+                <div class="step-title"><h3>TTFB & Latency Audit</h3></div>
+                <div class="log-box">> Result: 1.016202s delay detected<br>> Status: High latency in Nigeria region.</div>
+            </div>
+            <div class="step">
+                <div class="step-title"><h3>Crawler Entry Files</h3></div>
+                <div class="log-box">> robots.txt: 404 Error<br>> sitemap.xml: Not Found</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="phase-block">
+        <div class="phase-header"><h2>Phase 2: Semantic Structure</h2><span class="score-pill">05/100</span></div>
+        <div class="phase-content">
+            <div class="step">
+                <div class="step-title"><h3>Heading Hierarchy</h3></div>
+                <div class="log-box">> Scan: No &lt;h1&gt; tags found on homepage<br>> Issue: Search engines cannot identify page intent.</div>
+            </div>
+            <div class="step">
+                <div class="step-title"><h3>Subdomain & Directory Leakage</h3></div>
+                <div class="log-box">> Found: /webmail and /archives indexed<br>> Risk: Security and duplicate content exposure.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="phase-block">
+        <div class="phase-header"><h2>Phase 3: Content Asset Audit</h2><span class="score-pill">68/100</span></div>
+        <div class="phase-content">
+            <div class="step">
+                <div class="step-title"><h3>Image Optimization (Alt Text)</h3></div>
+                <div class="log-box">> Total Images: 41<br>> Missing Alt Tags: 12</div>
+            </div>
+            <div class="step">
+                <div class="step-title"><h3>Content Volume Analysis</h3></div>
+                <div class="log-box">> Result: 1,142 total word count<br>> Status: Sufficient for home, low for authority.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="phase-block">
+        <div class="phase-header"><h2>Phase 4: Mobile & Accessibility</h2><span class="score-pill">12/100</span></div>
+        <div class="phase-content">
+            <div class="step">
+                <div class="step-title"><h3>Viewport Configuration</h3></div>
+                <div class="log-box">> Error: No viewport meta tag found<br>> Result: Desktop version forced on mobile devices.</div>
+            </div>
+            <div class="step">
+                <div class="step-title"><h3>User-Agent Bot Compatibility</h3></div>
+                <div class="log-box">> iOS/Android Bot Test: 0 bytes returned<br>> Status: Site invisible to mobile search bots.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="phase-block">
+        <div class="phase-header"><h2>Phase 5: Search Identity (Schema)</h2><span class="score-pill">00/100</span></div>
+        <div class="phase-content">
+            <div class="step">
+                <div class="step-title"><h3>JSON-LD / Schema Validation</h3></div>
+                <div class="log-box">> Grep: No schema.org markers found<br>> Impact: No rich results (stars/reviews) in Google.</div>
+            </div>
+            <div class="step">
+                <div class="step-title"><h3>OpenGraph (Social) Mapping</h3></div>
+                <div class="log-box">> Result: Missing og:title and og:image</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="phase-block">
+        <div class="phase-header"><h2>Phase 6: Trust & Security</h2><span class="score-pill">95/100</span></div>
+        <div class="phase-content">
+            <div class="step">
+                <div class="step-title"><h3>SSL/TLS Certificate</h3></div>
+                <div class="log-box">> Version: TLSv1.3 | Active<br>> Expiry: May 18, 2026.</div>
+            </div>
+            <div class="step">
+                <div class="step-title"><h3>Privacy & Legal Pages</h3></div>
+                <div class="log-box">> Grep: Privacy/Policy terms missing in DOM</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="phase-block">
+        <div class="phase-header"><h2>Phase 7: Off-Page Signals</h2><span class="score-pill">40/100</span></div>
+        <div class="phase-content">
+            <div class="step">
+                <div class="step-title"><h3>External Authority Audit</h3></div>
+                <div class="log-box">> Found: Nelex, Brandfetch, LinkedIn<br>> Status: Strong mentions, but zero follow-through.</div>
+            </div>
+            <div class="step">
+                <div class="step-title"><h3>Social Infrastructure</h3></div>
+                <div class="log-box">> Scan: No social links found in site code</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="phase-block" style="border: 1px solid var(--accent);">
+        <div class="phase-header"><h2>Phase 8: ROI & Market Strategy</h2><span class="score-pill">10/100</span></div>
+        <div class="phase-content">
+            <div class="step">
+                <div class="step-title"><h3>Conversion Optimization (CRO)</h3></div>
+                <div class="log-box">> Result: 0 Lead-capture forms on homepage<br>> Status: No path for customers to contact/hire.</div>
+            </div>
+            <div class="step">
+                <div class="step-title"><h3>Competitive Keyword Gap</h3></div>
+                <div class="log-box">> Audit: Competitors targeting 'Fumigation'<br>> Gap: Cleanjohn has no landing pages for high-value services.</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>AUDIT PREPARED BY</p>
+        <h4 class="sig-name">Joshua Sunday</h4>
+        <p class="sig-company">SunnyTechFix Solutions</p>
+        <a href="mailto:joshuasunday1994@gmail.com" class="sig-email">joshuasunday1994@gmail.com</a>
+    </footer>
+
+</div>
+
+</body>
+</html>
